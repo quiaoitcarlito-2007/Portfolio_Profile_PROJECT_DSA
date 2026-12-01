@@ -496,7 +496,7 @@ p {
 
 .tech-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 14px;
 }
 
@@ -899,7 +899,7 @@ p {
   }
 
   .tech-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .gallery-grid {
@@ -1022,25 +1022,25 @@ p {
   }
 
   .tech-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 10px;
   }
 
   .tech-item-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 12px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
   }
 
   .tech-icon-box {
-    width: 42px;
-    height: 42px;
-    flex: 0 0 42px;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
   }
 
   .tech-name {
-    font-size: 0.88rem;
+    font-size: 0.96rem;
   }
 
   /* GALLERY */
