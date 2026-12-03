@@ -2,8 +2,6 @@
    PORTFOLIO JAVASCRIPT
    1. Active navigation
    2. Scroll reveal
-   3. Gallery lightbox
-   4. Automatic footer year
 
    Smooth scrolling, spacing, hover effects, and transitions
    are handled by CSS.
@@ -70,48 +68,4 @@ document.addEventListener("DOMContentLoaded", () => {
       revealObserver.observe(item);
     });
   }
-
-  // 3. GALLERY LIGHTBOX
-  const lightbox = document.getElementById("imageLightbox");
-  const lightboxImage = document.getElementById("lightboxImage");
-  const lightboxCaption = document.getElementById("lightboxCaption");
-  const closeButton = document.getElementById("lightboxClose");
-
-  const closeLightbox = () => {
-    if (lightbox?.open) lightbox.close();
-  };
-
-  if (lightbox && lightboxImage) {
-    document.querySelectorAll(".gallery-image-button").forEach((button) => {
-      button.addEventListener("click", () => {
-        const image = button.querySelector("img");
-        const caption = button.parentElement.querySelector(".gallery-info h4");
-        if (!image) return;
-
-        lightboxImage.src = image.currentSrc || image.src;
-        lightboxImage.alt = image.alt;
-
-        if (lightboxCaption) {
-          lightboxCaption.textContent = caption?.textContent || image.alt;
-        }
-
-        if (typeof lightbox.showModal === "function") lightbox.showModal();
-        else lightbox.setAttribute("open", "");
-      });
-    });
-
-    closeButton?.addEventListener("click", closeLightbox);
-
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) closeLightbox();
-    });
-
-    lightbox.addEventListener("close", () => {
-      lightboxImage.removeAttribute("src");
-    });
-  }
-
-  // 4. AUTOMATIC FOOTER YEAR
-  const year = document.getElementById("currentYear");
-  if (year) year.textContent = new Date().getFullYear();
 });
