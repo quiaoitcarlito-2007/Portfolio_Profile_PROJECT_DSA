@@ -643,9 +643,13 @@ p {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
+  align-items: stretch;
 }
 
 .gallery-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
   min-width: 0;
   border: 1px solid var(--border-color);
@@ -660,8 +664,8 @@ p {
 .gallery-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
+  height: 190px;
+  flex-shrink: 0;
   background: var(--bg-color);
   object-fit: cover;
   object-position: center;
@@ -674,6 +678,7 @@ p {
 }
 
 .gallery-info {
+  margin-top: auto;
   padding: 10px 12px 12px;
 }
 
